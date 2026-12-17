@@ -2,7 +2,7 @@
 
 A browser-based tool to hide secret text or small files inside normal images, and to lock full photos into unreadable noise PNGs. Everything runs locally in the browser using HTML, CSS, and JavaScript without any backend server or database.
 
-**Live Demo:** https://your-vercel-link-here.vercel.app
+**Live Demo:** https://pdc4stego-vault.vercel.app
 
 ## Problem Statement
 
