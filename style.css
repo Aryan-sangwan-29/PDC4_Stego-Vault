@@ -1,5 +1,3 @@
-/* Simple Detective Theme (Full Width, Beginner Friendly) */
-
 [hidden] { display: none !important; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -20,7 +18,6 @@ code {
   font-size: 13px;
 }
 
-/* Full width wrapper */
 .container {
   width: 100%;
   padding: 14px 18px 28px;
@@ -223,6 +220,7 @@ code {
 
 .pwdBox { position: relative; }
 .pwdInput { padding-right: 58px; }
+.pwdMask { -webkit-text-security: disc; }
 .showBtn {
   position: absolute;
   right: 6px;
@@ -322,11 +320,6 @@ code {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
-.stat { background-color: #e8dec6; border: 1px solid #b8ab8e; border-radius: 4px; padding: 8px 10px; }
-.statName { font-family: "Courier New", Courier, monospace; font-size: 10.5px; text-transform: uppercase; color: #5e5547; }
-.statVal { font-family: "Courier New", Courier, monospace; font-size: 13px; font-weight: bold; margin-top: 2px; }
 
 .result { border-top: 1px dashed #a8997d; padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
 .verified { font-family: "Courier New", Courier, monospace; font-size: 12.5px; font-weight: bold; color: #2c5b41; }

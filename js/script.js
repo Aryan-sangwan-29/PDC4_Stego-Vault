@@ -79,13 +79,25 @@ function makeCanvas(img, maxSize, fillWhite) {
 }
 
 function setupPasswordToggle(button, input) {
+  const useCssMask = input.classList.contains("pwdMask");
+
   button.addEventListener("click", function () {
-    if (input.type === "password") {
-      input.type = "text";
-      button.textContent = "Hide";
+    if (useCssMask) {
+      if (input.classList.contains("pwdMask")) {
+        input.classList.remove("pwdMask");
+        button.textContent = "Hide";
+      } else {
+        input.classList.add("pwdMask");
+        button.textContent = "Show";
+      }
     } else {
-      input.type = "password";
-      button.textContent = "Show";
+      if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+      } else {
+        input.type = "password";
+        button.textContent = "Show";
+      }
     }
   });
 }
@@ -130,8 +142,8 @@ const cryptoWarning = getEl("cryptoWarning");
 if (cryptoWarning && !isCryptoAvailable()) {
   cryptoWarning.hidden = false;
 }
-// encrypt page 
 
+// encRypt page
 if (getEl("encryptPage")) {
   const animToggle = getEl("animToggle");
   const resetBtn = getEl("resetBtn");
@@ -166,9 +178,7 @@ if (getEl("encryptPage")) {
   const encEmpty = getEl("encEmpty");
   const encFill = getEl("encFill");
   const encPercent = getEl("encPercent");
-  const encLog = getEl("encLog");
 
-  const encStats = getEl("encStats");
   const encResult = getEl("encResult");
   const verifyText = getEl("verifyText");
   const downloadEnc = getEl("downloadEnc");
@@ -192,12 +202,9 @@ if (getEl("encryptPage")) {
       URL.revokeObjectURL(outputUrl);
       outputUrl = null;
     }
-    encStats.hidden = true;
-    encStats.innerHTML = "";
     encResult.hidden = true;
     encFill.style.width = "0%";
     encPercent.textContent = "0%";
-    encLog.textContent = "Status: waiting for encryption task...";
     setStatus(encStatus, "Idle");
   }
 
@@ -251,27 +258,6 @@ if (getEl("encryptPage")) {
     textBox.hidden = !isText;
     fileBox.hidden = isText;
     updateCapacity();
-  }
-
-  function showStats(items) {
-    encStats.innerHTML = "";
-    for (let i = 0; i < items.length; i++) {
-      const box = document.createElement("div");
-      box.className = "stat";
-
-      const name = document.createElement("div");
-      name.className = "statName";
-      name.textContent = items[i].label;
-
-      const value = document.createElement("div");
-      value.className = "statVal";
-      value.textContent = items[i].value;
-
-      box.appendChild(name);
-      box.appendChild(value);
-      encStats.appendChild(box);
-    }
-    encStats.hidden = false;
   }
 
   setupPasswordToggle(encShowBtn, encPass);
@@ -335,11 +321,9 @@ if (getEl("encryptPage")) {
     encBtn.disabled = true;
     clearEncrypt();
     setStatus(encStatus, "Encrypting...", "statusWork");
-    encLog.textContent = "Status: creating AES-256-GCM key from password...";
 
     try {
       const resultCanvas = document.createElement("canvas");
-      let stats = [];
       let usedRows = 1;
       let ciphertext = null;
       let outBlob = null;
@@ -369,16 +353,8 @@ if (getEl("encryptPage")) {
           throw new Error("Verification failed after hiding data.");
         }
 
-        const psnr = calculatePSNR(coverData, checkData);
         outBlob = await canvasToPng(resultCanvas);
         outputName = coverBaseName + "_stego.png";
-
-        stats = [
-          { label: "Packet", value: formatSize(encrypted.packet.length) },
-          { label: "PSNR", value: Number.isFinite(psnr) ? psnr.toFixed(1) + " dB" : "Infinite" },
-          { label: "Bits Changed", value: hidden.changedBits.toLocaleString() },
-          { label: "Output PNG", value: formatSize(outBlob.size) },
-        ];
       } else {
         const workCanvas = makeCanvas(coverImg, 1200, true);
         const jpegBlob = await new Promise(function (resolve, reject) {
@@ -407,13 +383,6 @@ if (getEl("encryptPage")) {
 
         outBlob = await canvasToPng(resultCanvas);
         outputName = coverBaseName + "_locked.png";
-
-        stats = [
-          { label: "Original", value: workCanvas.width + "x" + workCanvas.height },
-          { label: "Locked PNG", value: packed.width + "x" + packed.height },
-          { label: "Cipher Size", value: formatSize(encrypted.packet.length) },
-          { label: "File Size", value: formatSize(outBlob.size) },
-        ];
       }
 
       outputUrl = URL.createObjectURL(outBlob);
@@ -431,15 +400,11 @@ if (getEl("encryptPage")) {
           encFill.style.width = pct + "%";
           encPercent.textContent = pct + "%";
         },
-        onHex: function (hex) {
-          encLog.textContent = "Cipher bytes: " + hex;
-        },
       });
 
       setStatus(encStatus, "Done", "statusOk");
       verifyText.textContent =
         "Verified. Mode: " + (currentMode === "stego" ? "Stego Vault (SVLT)" : "Photo Lock (PVLT)");
-      showStats(stats);
       encResult.hidden = false;
     } catch (err) {
       setStatus(encStatus, "Error", "statusErr");

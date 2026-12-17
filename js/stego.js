@@ -1,10 +1,7 @@
-// Pixel functions for LSB steganography, Photo Lock packing, and image checks
-
 function getMaxStegoBytes(width, height) {
   return Math.floor((width * height * 3) / 8);
 }
 
-// Hide bytes in the last bit (LSB) of R, G, and B channels
 function hideInLSB(sourceImageData, packetBytes) {
   const width = sourceImageData.width;
   const height = sourceImageData.height;
@@ -22,7 +19,6 @@ function hideInLSB(sourceImageData, packetBytes) {
   }
 
   let step = 0;
-  let changedBits = 0;
 
   for (let b = 0; b < packetBytes.length; b++) {
     const currentByte = packetBytes[b];
@@ -31,10 +27,6 @@ function hideInLSB(sourceImageData, packetBytes) {
       const pixelIndex = Math.floor(step / 3);
       const colorOffset = step % 3;
       const arrayIndex = pixelIndex * 4 + colorOffset;
-
-      if ((pixels[arrayIndex] & 1) !== bit) {
-        changedBits += 1;
-      }
 
       pixels[arrayIndex] = (pixels[arrayIndex] & 254) | bit;
       step += 1;
@@ -46,7 +38,6 @@ function hideInLSB(sourceImageData, packetBytes) {
 
   return {
     imageData: new ImageData(pixels, width, height),
-    changedBits: changedBits,
     usedRows: usedRows,
   };
 }
@@ -96,7 +87,6 @@ function readFromRGB(imageData, byteCount) {
   return output;
 }
 
-// Pack encrypted photo bytes into a noisy RGB image
 function makeNoiseImage(packetBytes, aspectRatio) {
   let safeRatio = aspectRatio || 4 / 3;
   if (safeRatio < 0.5) safeRatio = 0.5;
@@ -127,7 +117,6 @@ function makeNoiseImage(packetBytes, aspectRatio) {
   };
 }
 
-// Detect whether an uploaded image is Photo Lock (PVLT) or Stego Vault (SVLT)
 function detectVaultImage(imageData) {
   const rgbCap = imageData.width * imageData.height * 3;
   if (rgbCap >= HEADER_SIZE) {
@@ -170,24 +159,4 @@ function checkRoundTrip(outputImageData, originalPacket, mode) {
     }
   }
   return true;
-}
-
-function calculatePSNR(originalData, stegoData) {
-  const a = originalData.data;
-  const b = stegoData.data;
-  let errorSum = 0;
-  const totalChannels = originalData.width * originalData.height * 3;
-
-  for (let i = 0; i < a.length; i += 4) {
-    const dr = a[i] - b[i];
-    const dg = a[i + 1] - b[i + 1];
-    const db = a[i + 2] - b[i + 2];
-    errorSum += dr * dr + dg * dg + db * db;
-  }
-
-  const mse = errorSum / totalChannels;
-  if (mse === 0) {
-    return Infinity;
-  }
-  return 10 * Math.log10((255 * 255) / mse);
 }

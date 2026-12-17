@@ -106,7 +106,7 @@
         <div class="field">
           <label class="label" for="encPass">Password</label>
           <div class="pwdBox">
-            <input type="password" id="encPass" class="input pwdInput" placeholder="Enter a shared password" autocomplete="new-password">
+            <input type="text" id="encPass" class="input pwdInput pwdMask" placeholder="Enter a shared password" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
             <button type="button" class="showBtn" id="encShowBtn">Show</button>
           </div>
         </div>
@@ -136,10 +136,7 @@
             </div>
             <span class="percent" id="encPercent">0%</span>
           </div>
-          <div class="log" id="encLog">Status: waiting for encryption task...</div>
         </div>
-
-        <div class="stats" id="encStats" hidden></div>
 
         <div class="result" id="encResult" hidden>
           <p class="verified" id="verifyText">Self-check passed.</p>
