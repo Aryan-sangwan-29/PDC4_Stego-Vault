@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encrypt - Stego Vault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" id="encryptPage">
+    <header class="header">
+      <a href="index.html" class="logo">
+        <span class="badge">SV</span>
+        <div>
+          <h1>Stego Vault</h1>
+          <p class="tagline">Encrypt Desk</p>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html" class="navLink">Home</a>
+        <a href="encrypt.html" class="navLink navActive">Encrypt</a>
+        <a href="decrypt.html" class="navLink">Decrypt</a>
+      </nav>
+    </header>
+
+    <div class="pageHead">
+      <div>
+        <h2>Encrypt / Hide Evidence</h2>
+        <p class="muted">Create a hidden-message photo or a fully locked noise PNG.</p>
+      </div>
+      <div class="actions">
+        <label class="checkBox">
+          <input type="checkbox" id="animToggle" checked>
+          <span>Scan animation</span>
+        </label>
+        <button type="button" class="btn btnLightOut" id="resetBtn">Clear All</button>
+      </div>
+    </div>
+
+    <div class="alert" id="cryptoWarning" hidden>
+      Web Crypto API is not available here. Open this app on <code>http://localhost</code> or <code>https://</code>.
+    </div>
+
+    <main class="grid2">
+      <section class="paper panel">
+        <div class="field">
+          <span class="label">Choose Mode</span>
+          <div class="toggleRow">
+            <button type="button" class="toggle toggleActive" id="modeStego">Stego Vault</button>
+            <button type="button" class="toggle" id="modePhoto">Photo Lock</button>
+          </div>
+          <p class="note" id="modeDesc">Hides secret text or a small file inside a normal-looking PNG photo.</p>
+        </div>
+
+        <div class="field">
+          <span class="label" id="uploadLabel">1. Cover Image</span>
+          <div class="drop" id="coverDrop" tabindex="0">
+            <input type="file" id="coverInput" accept="image/*" hidden>
+            <p class="dropMain">Drop an image here or click to browse</p>
+            <p class="dropSub">PNG, JPG, or WebP (stays inside your browser)</p>
+          </div>
+          <p class="fileInfo" id="coverMeta">No image loaded yet.</p>
+        </div>
+
+        <div id="stegoBox">
+          <div class="field">
+            <div class="row">
+              <span class="label">2. Secret Data</span>
+              <div class="miniRow">
+                <button type="button" class="mini miniActive" id="typeText">Text</button>
+                <button type="button" class="mini" id="typeFile">File</button>
+              </div>
+            </div>
+
+            <div id="textBox">
+              <textarea id="secretText" class="input" rows="4" placeholder="Write the secret note here..."></textarea>
+            </div>
+
+            <div id="fileBox" hidden>
+              <div class="drop dropSmall" id="secretDrop" tabindex="0">
+                <input type="file" id="secretInput" hidden>
+                <p class="dropMain">Click to choose a small file</p>
+                <p class="dropSub">TXT, PDF, notes, or small image</p>
+              </div>
+              <p class="fileInfo" id="secretMeta">No secret file chosen.</p>
+            </div>
+
+            <div class="meter">
+              <div class="row small">
+                <span>Available space (1-bit LSB)</span>
+                <span id="capacityText">Upload image first</span>
+              </div>
+              <div class="bar">
+                <div class="fill" id="capacityFill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="noteBox" id="photoNote" hidden>
+          <strong>Photo Lock Mode:</strong> Your full photo is compressed, encrypted with
+          AES-256-GCM, and packed into an unreadable RGB noise PNG.
+        </div>
+
+        <div class="field">
+          <label class="label" for="encPass">Password</label>
+          <div class="pwdBox">
+            <input type="password" id="encPass" class="input pwdInput" placeholder="Enter a shared password" autocomplete="new-password">
+            <button type="button" class="showBtn" id="encShowBtn">Show</button>
+          </div>
+        </div>
+
+        <p class="error" id="encError" hidden></p>
+
+        <button type="button" class="btn btnDark btnFull" id="encBtn">
+          Encrypt &amp; Build PNG
+        </button>
+      </section>
+
+      <section class="paper panel">
+        <div class="row">
+          <span class="label">Preview Stage</span>
+          <span class="status" id="encStatus">Idle</span>
+        </div>
+
+        <div class="canvasBox">
+          <canvas id="encCanvas" class="canvas"></canvas>
+          <p class="empty" id="encEmpty">Upload an image on the left to begin.</p>
+        </div>
+
+        <div class="progress">
+          <div class="progressRow">
+            <div class="bar">
+              <div class="fill fillRed" id="encFill" style="width: 0%;"></div>
+            </div>
+            <span class="percent" id="encPercent">0%</span>
+          </div>
+          <div class="log" id="encLog">Status: waiting for encryption task...</div>
+        </div>
+
+        <div class="stats" id="encStats" hidden></div>
+
+        <div class="result" id="encResult" hidden>
+          <p class="verified" id="verifyText">Self-check passed.</p>
+          <div class="btnRow">
+            <button type="button" class="btn btnGreen" id="downloadEnc">Download PNG</button>
+          </div>
+          <p class="warnBox">
+            Send this PNG as a <strong>Document / File</strong> (not normal photo mode on chat apps),
+            otherwise compression can corrupt the encrypted pixels.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Stego Vault | Encrypt Desk</span>
+      <a href="decrypt.html" class="footerLink">Go to Decrypt Desk &rarr;</a>
+    </footer>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/stego.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

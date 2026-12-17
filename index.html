@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stego Vault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="index.html" class="logo">
+        <span class="badge">SV</span>
+        <div>
+          <h1>Stego Vault</h1>
+          <p class="tagline">Image Encryption &amp; Secret Message Archive</p>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html" class="navLink navActive">Home</a>
+        <a href="encrypt.html" class="navLink">Encrypt</a>
+        <a href="decrypt.html" class="navLink">Decrypt</a>
+      </nav>
+    </header>
+
+    <section class="paper hero">
+      <span class="stamp">CONFIDENTIAL UTILITY</span>
+      <h2>Hide secret notes inside photos or lock entire images locally.</h2>
+      <p>
+        Stego Vault turns normal images into protected PNG files right inside your browser.
+      </p>
+      <div class="btnRow">
+        <a href="encrypt.html" class="btn btnDark">Open Encrypt Desk</a>
+        <a href="decrypt.html" class="btn btnGreen">Open Decrypt Desk</a>
+      </div>
+    </section>
+
+    <section class="grid3">
+      <div class="paper card">
+        <span class="tag tagBrass">MODE 1: SVLT</span>
+        <h3>Stego Vault</h3>
+        <p>
+          Hide encrypted text or a small file inside a regular photo.
+        </p>
+
+      </div>
+
+      <div class="paper card">
+        <span class="tag tagRed">MODE 2: PVLT</span>
+        <h3>Photo Lock</h3>
+        <p>
+          Lock an entire photo by encrypting its bytes into a scrambled noise PNG. Only the
+          correct password restores the original photo.
+        </p>
+        
+      </div>
+
+      <div class="paper card">
+        <span class="tag tagGreen">AUTO DETECT</span>
+        <h3>Decrypt Desk</h3>
+        <p>
+          Upload any protected PNG file. The tool checks the header automatically, verifies
+          your password, and reveals the message, file, or photo.
+        </p>
+      </div>
+    </section>
+
+    <section class="paper">
+      <h3 class="title">How To Use (3 Steps)</h3>
+      <div class="grid3">
+        <div class="step">
+          <span class="stepNo">STEP 01</span>
+          <h4>Encrypt</h4>
+          <p>Pick an image, enter a password, and generate a protected lossless PNG.</p>
+        </div>
+        <div class="step">
+          <span class="stepNo">STEP 02</span>
+          <h4>Send As File</h4>
+          <p>Share it as a Document or uncompressed attachment so pixel data stays intact.</p>
+        </div>
+        <div class="step">
+          <span class="stepNo">STEP 03</span>
+          <h4>Decrypt</h4>
+          <p>The receiver uploads the PNG on Decrypt Desk and types the shared password.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Stego Vault </span>
+      <span>Send exported PNG files uncompressed</span>
+    </footer>
+  </div>
+</body>
+</html>

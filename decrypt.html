@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decrypt - Stego Vault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" id="decryptPage">
+    <header class="header">
+      <a href="index.html" class="logo">
+        <span class="badge">SV</span>
+        <div>
+          <h1>Stego Vault</h1>
+          <p class="tagline">Decrypt Desk</p>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html" class="navLink">Home</a>
+        <a href="encrypt.html" class="navLink">Encrypt</a>
+        <a href="decrypt.html" class="navLink navActive">Decrypt</a>
+      </nav>
+    </header>
+
+    <div class="pageHead">
+      <div>
+        <h2>Decrypt / Reveal Evidence</h2>
+        <p class="muted">Upload a vault PNG to detect its mode and unlock it with the password.</p>
+      </div>
+      <div class="actions">
+        <label class="checkBox">
+          <input type="checkbox" id="animToggle" checked>
+          <span>Scan animation</span>
+        </label>
+        <button type="button" class="btn btnLightOut" id="resetBtn">Clear All</button>
+      </div>
+    </div>
+
+    <div class="alert" id="cryptoWarning" hidden>
+      Web Crypto API is not available here. Open this app on <code>http://localhost</code> or <code>https://</code>.
+    </div>
+
+    <main class="grid2">
+      <section class="paper panel">
+        <div class="field">
+          <span class="label">1. Upload Vault PNG</span>
+          <div class="drop" id="decDrop" tabindex="0">
+            <input type="file" id="decInput" accept="image/png,image/*" hidden>
+            <p class="dropMain">Drop protected PNG here or click to browse</p>
+            <p class="dropSub">Mode is detected automatically from the header</p>
+          </div>
+          <p class="detect" id="detectBox">No file inspected yet.</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="decPass">2. Shared Password</label>
+          <div class="pwdBox">
+            <input type="password" id="decPass" class="input pwdInput" placeholder="Enter the password" autocomplete="current-password">
+            <button type="button" class="showBtn" id="decShowBtn">Show</button>
+          </div>
+        </div>
+
+        <p class="error" id="decError" hidden></p>
+
+        <button type="button" class="btn btnGreen btnFull" id="decBtn" disabled>
+          Decrypt &amp; Reveal
+        </button>
+
+        <div class="noteBox">
+          <strong>Header Check:</strong> <code>SVLT</code> = hidden message or file inside photo.
+          <code>PVLT</code> = full encrypted photo.
+        </div>
+      </section>
+
+      <section class="paper panel">
+        <div class="row">
+          <span class="label">Reveal Stage</span>
+          <span class="status" id="decStatus">Idle</span>
+        </div>
+
+        <div class="canvasBox">
+          <canvas id="decCanvas" class="canvas"></canvas>
+          <p class="empty" id="decEmpty">Upload an encrypted PNG on the left to inspect.</p>
+        </div>
+
+        <div class="progress">
+          <div class="progressRow">
+            <div class="bar">
+              <div class="fill fillGreen" id="decFill" style="width: 0%;"></div>
+            </div>
+            <span class="percent" id="decPercent">0%</span>
+          </div>
+          <div class="log" id="decLog">Status: waiting for vault PNG...</div>
+        </div>
+
+        <div class="output" id="textOutBox" hidden>
+          <div class="row">
+            <span class="label">Recovered Secret Message</span>
+            <button type="button" class="mini" id="copyText">Copy</button>
+          </div>
+          <pre class="secretOut" id="revealedText"></pre>
+        </div>
+
+        <div class="output" id="fileOutBox" hidden>
+          <div class="row wrap">
+            <div>
+              <span class="label">Recovered Secret File</span>
+              <p class="fileInfo" id="revealedFile"></p>
+            </div>
+            <button type="button" class="btn btnGreen" id="downloadFile">Download File</button>
+          </div>
+        </div>
+
+        <div class="result" id="photoOutBox" hidden>
+          <p class="verified">Password matched. Original photo restored.</p>
+          <button type="button" class="btn btnGreen" id="downloadPhoto">Download Photo</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Stego Vault | Decrypt Desk</span>
+      <a href="encrypt.html" class="footerLink">Encrypt another file &rarr;</a>
+    </footer>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/stego.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
