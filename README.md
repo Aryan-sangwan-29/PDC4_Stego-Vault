@@ -2,8 +2,6 @@
 
 A browser-based tool to hide secret text or small files inside normal images, and to lock full photos into unreadable noise PNGs. Everything runs locally in the browser using HTML, CSS, and JavaScript without any backend server or database.
 
-**Live Demo:** https://pdc4stego-vault.vercel.app
-
 ## Problem Statement
 
 When we need to send private info like passwords, recovery codes, personal notes, or sensitive photos online, we usually run into a few practical problems:
@@ -11,6 +9,8 @@ When we need to send private info like passwords, recovery codes, personal notes
 - **Sending plain encrypted text looks obvious:** Scrambled strings immediately tell anyone peeking at a chat or drive that you are hiding something important.
 - **No privacy on shared devices or cloud storage:** Normal photos saved in a gallery or cloud folder can be opened by anyone who gets access.
 - **Privacy risk with online tools:** Most free "encrypt/hide image" websites upload your file to their servers, so you have to trust a third party with your data.
+
+**Live Demo:** https://pdc4stego-vault.vercel.app
 
 ## Solution
 
